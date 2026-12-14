@@ -20,6 +20,9 @@ Measured: ~45–50 fps decoded on the Bit, 0–6 % frame loss, about -55..-65 dB
 
 ## Flashing the ESP32-CAM
 
+From the browser: **[ESP32 web flasher](https://elwimen.github.io/esp-web-flasher/)** → *Bit camera transmitter* (hold IO0, tap RST, connect with "already in bootloader"). Or locally:
+
+
 The common CH340 adapters cannot auto-reset it: hold **IO0**, tap **RST**, release, then
 
 ```sh
