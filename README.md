@@ -15,7 +15,7 @@ Measured: ~45–50 fps decoded on the Bit, 0–6 % frame loss, about -55..-65 dB
 | Path | What |
 |---|---|
 | `esp32-cam-tx/` | ESP32-CAM transmitter (PlatformIO, Arduino). Serial 115200: `c<1-13>` channel, `q<5-63>` JPEG quality, `r<0-2>` size QQVGA/HQVGA/QVGA. |
-| `../bit-spectrum/main/targets/esp32s3/bit_camrx.c` | Bit receiver: **camera RX** mode of the bit-spectrum firmware (settings → Mode → `<Camera>` → A, or byte `C` over USB). A = flash LED, Menu tap = search channels, Left/Right = channel, B = status line, Menu hold = back. |
+| [`bit-spectrum/…/bit_camrx.c`](https://github.com/Elwimen/bit-spectrum/blob/bit-ui/main/targets/esp32s3/bit_camrx.c) | Bit receiver: **camera RX** mode of the bit-spectrum firmware (settings → Mode → `<Camera>` → A, or byte `C` over USB). A = flash LED, Menu tap = search channels, Left/Right = channel, B = status line, Menu hold = back. |
 | `viewer/bit_camview.py` | PC window (pygame): the Bit forwards each JPEG over USB. Keys: L LED, ←/→ channel, M search, S snapshot, R record MJPEG, F fullscreen, Q quit. |
 
 ## Flashing the ESP32-CAM
@@ -29,3 +29,7 @@ cd esp32-cam-tx && pio run -t upload      # upload_flags = --before=no_reset
 and tap **RST** to run. Feed it 5 V; open its serial port with DTR/RTS released.
 
 The 2.4 GHz broadcasts must stay within your local short-range-device rules (EU: 2400–2483.5 MHz, 100 mW EIRP for wideband data).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Bit-side receiver is part of [Elwimen/bit-spectrum](https://github.com/Elwimen/bit-spectrum) (GPL-3.0, a fork of ESP-SDR). Not affiliated with CircuitMess or Espressif.
