@@ -1,0 +1,22 @@
+{
+  "firmware": [
+    {
+      "id": "bit-camera-tx",
+      "name": "Bit camera transmitter",
+      "board": "AI-Thinker ESP32-CAM (OV2640)",
+      "chip": "ESP32",
+      "description": "Streams JPEG video as raw 802.11 frames (channel 13) to a CircuitMess Bit in camera RX mode; flash LED controlled from the Bit.",
+      "project": "https://github.com/Elwimen/bit-camera",
+      "parts": [
+        {
+          "url": "https://elwimen.github.io/bit-camera/firmware/esp32-cam-tx.bin",
+          "offset": 0
+        }
+      ],
+      "rom": false,
+      "before": "no_reset",
+      "after": "none",
+      "notes": "Plain USB-serial adapters cannot reset it: hold IO0, tap RST, connect with 'already in bootloader'; tap RST after flashing."
+    }
+  ]
+}
